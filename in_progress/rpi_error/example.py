@@ -5,5 +5,10 @@ class Dog:
     def bark(self):
         print(f"{self.name} says: Woof!")
 
+    def eat(self):
+        print(f"{self.name} is eating.")
+
 my_dog = Dog("Buddy")
 my_dog.bark()
+my_dog.eat()
+

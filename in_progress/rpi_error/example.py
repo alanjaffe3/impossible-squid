@@ -22,7 +22,6 @@ class Animal:
             self.happiness_gain = max(self.happiness_score - 2, 0)
             print("Aww, maybe next time.")
         
-        # Calling our external FP function
         status = calculate_happiness_percent(self.happiness_score, self.happiness_gain, self.happiness_multiplier)
         print(f"Current Mood: {status}")
 
@@ -38,8 +37,6 @@ class Cat(Animal):
         super().__init__("Cat")
         print("Meow! I'm a cat!")
         self.happiness_multiplier = 1.2
-
-# --- Execution ---
 
 my_pet = Cat()
 my_pet.play()

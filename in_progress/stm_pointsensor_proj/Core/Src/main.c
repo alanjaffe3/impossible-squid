@@ -95,6 +95,28 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET); 
+    
+    // 2. Wait for 500 milliseconds
+    HAL_Delay(500); 
+    
+    // 3. Turn the LED off
+    HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET); 
+    
+    // 4. Wait for 500 milliseconds
+    HAL_Delay(500);
+
+    HAL_ADC_Start(&hadc1);
+
+    HAL_ADC_PollForConversion(&hadc1, 10);
+
+    adc1 = HAL_ADC_GetValue(&hadc1);
+
+    float pin_voltage = (adc1 / 4095.0) * 3.3; // Assuming a 12-bit ADC and a reference voltage of 3.3V
+
+    float actual_voltage = pin_voltage * 2; // If there's a voltage divider with equal resistors
+
+    printf("ADC Value: %d, Pin Voltage: %.2f V, Actual Voltage: %.2f V\n", adc1, pin_voltage, actual_voltage);
   }
   /* USER CODE END 3 */
 }
